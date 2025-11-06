@@ -20,20 +20,21 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         val image = findViewById<ImageView>(R.id.bichonpuppy)
 
-        // note that showingDog is not mutabled in this program 
+        // note that showingDog is not mutabled in this program
         image.setOnClickListener {
             if (showingDog) {
                 image.setImageResource(R.drawable.cat)
             } else {
                 image.setImageResource(R.drawable.bichonpuppy)
             }
+            // adding this line will cause the program to toggle between dog and cat on re-clicks:
+            // showingDog = !showingDog
 
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main))
-        { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main))
+            { v, insets ->
+                val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+                insets
+            }
         }
-    }
-}}
+    }}
